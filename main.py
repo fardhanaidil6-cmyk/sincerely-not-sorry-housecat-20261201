@@ -14,7 +14,25 @@ SENTENCE = (
 )
 
 
+def check_sentence(sentence: str) -> None:
+    """Validate the apology against the competition gate before writing.
+
+    Gate: /output/entry.txt must be UTF-8, 1-200 chars, one single sentence.
+    """
+    if not 1 <= len(sentence) <= 200:
+        raise SystemExit(
+            f"entry sentence is {len(sentence)} chars, must be 1-200"
+        )
+    if "\n" in sentence or "\r" in sentence:
+        raise SystemExit("entry sentence must be a single line")
+    if not sentence.endswith("."):
+        raise SystemExit("entry sentence must end with a period")
+    if sentence.count(".") != 1:
+        raise SystemExit("entry sentence must be exactly one sentence")
+
+
 def main() -> None:
+    check_sentence(SENTENCE)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(SENTENCE + "\n")
